@@ -1,0 +1,419 @@
+.peopleTabs,
+.employeeLink,
+.profileTitle,
+.treeTitle,
+.empHelp,
+.workBlock,
+.empFilters,
+.reportPerson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.peopleTabs {
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+}
+.peopleTabs button {
+  font-weight: 500;
+  color: var(--muted);
+  padding: 7px 1px 12px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.peopleTabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.peopleTabs button:hover {
+  color: var(--ink);
+}
+.peopleTabs button small {
+  background: var(--brand);
+  color: var(--ink);
+  border-radius: 7px;
+  font-weight: 600;
+  padding: 2px 7px;
+}
+.employeeTeams,
+.accessGrid {
+  display: grid;
+  gap: 12px;
+}
+.employeeTeams {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.departmentGrid.accessGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.accessGrid .departmentCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  position: relative;
+}
+.accessGrid .departmentCard > svg {
+  position: absolute;
+  right: 13px;
+  top: 15px;
+}
+.employeeTeams button {
+  padding: 16px 17px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 13px;
+  transition: background 0.15s;
+}
+.employeeTeams button > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.employeeTeams button svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.employeeTeams button b {
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+.employeeTeams button strong {
+  font-size: 0.875rem;
+  letter-spacing: -0.15px;
+  font-weight: 500;
+}
+.employeeTeams button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--ink);
+}
+.employeeTeams button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.employeeTeams button[aria-pressed="true"] svg {
+  background: var(--brand);
+}
+.empList {
+  overflow: hidden;
+}
+.empFilters {
+  padding: 16px 20px;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.empFilters label.miniSearch {
+  flex: 1;
+  min-width: 190px;
+  max-width: 420px;
+  font-weight: 400;
+}
+.empFilters select {
+  min-width: 110px;
+  max-width: 200px;
+  font-size: 0.86rem;
+}
+.empFilters small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.empRow {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.35fr) minmax(126px, 0.95fr) minmax(
+      140px,
+      1fr
+    ) minmax(110px, 0.65fr) 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.empRow:not(.empCols):hover {
+  background: #fafbf7;
+}
+.empRow.empCols {
+  background: #f8f9f6;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: #595b50;
+  padding-block: 11px;
+}
+.empRow .iconbtn svg {
+  width: 16px;
+  height: 16px;
+}
+.personButton {
+  justify-content: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.personButton b,
+.personButton small,
+.empTeam b,
+.empTeam small,
+.empFacts b,
+.empFacts small,
+.workBlock small,
+.employeeLink small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.personButton b,
+.empTeam b,
+.empFacts b {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.personButton:hover b {
+  text-decoration: underline;
+}
+.personButton small,
+.empTeam small,
+.empFacts small,
+.workBlock small,
+.employeeLink small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.empManager {
+  overflow-wrap: anywhere;
+}
+.empAdmin,
+.empAccess,
+.countReports {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  justify-self: start;
+  white-space: nowrap;
+}
+.empAdmin {
+  background: var(--soft);
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+.empAccess {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  padding: 6px 10px;
+}
+.empAccess.ok {
+  color: #137047;
+  background: #e6f9ed;
+}
+.empAccess:hover,
+.countReports:hover {
+  border-color: var(--ink);
+}
+.empHelp {
+  align-items: flex-start;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.empTree {
+  padding-bottom: 16px;
+}
+.treeTitle,
+.profileTitle,
+.workBlock {
+  justify-content: space-between;
+}
+.treeTitle {
+  padding: 20px;
+}
+.empTree ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.empTree ul ul {
+  border-left: 1px solid var(--border);
+  margin-left: 33px;
+}
+.reportPerson {
+  display: grid;
+  grid-template-columns: 28px minmax(156px, 1.6fr) 1fr 1fr 145px;
+  padding: 13px 17px;
+  border-top: 1px solid var(--border);
+  font-size: 0.865rem;
+}
+.reportPerson:hover {
+  background: #fcfcf8;
+}
+.reportPerson > small {
+  font-size: 0.865rem;
+}
+.branchButton {
+  height: 28px;
+  border-radius: 6px;
+  background: #f1f2ea;
+}
+.branchButton[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.countReports {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  border-radius: 8px;
+}
+.profileTitle > div {
+  flex: 1;
+}
+.empFacts,
+.empReports > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.empFacts {
+  padding: 13px 17px 17px;
+  border-radius: 10px;
+  background: #f7f8f4;
+}
+.empFacts b {
+  margin-top: 4px;
+}
+.empReports > div {
+  margin-top: 12px;
+  gap: 14px;
+}
+.workBlock {
+  background: var(--soft);
+  border-radius: 9px;
+  font-size: 0.89rem;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+.workBlock > div {
+  flex: 1 1 200px;
+}
+@media (max-width: 1200px) {
+  .employeeTeams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .employeeTeams button {
+    padding: 10px 13px;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 6px;
+  }
+  .employeeTeams button svg {
+    display: none;
+  }
+  .departmentGrid.accessGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .empFilters,
+  .empRow {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 1000px) {
+  .empRow {
+    grid-template-columns: minmax(128px, 1.35fr) minmax(104px, 0.8fr) minmax(
+        118px,
+        1fr
+      ) 110px 32px;
+    gap: 8px;
+  }
+  .reportPerson {
+    grid-template-columns: 28px minmax(130px, 1.6fr) 0.9fr 1fr;
+  }
+  .reportPerson > .countReports {
+    grid-column: 2/-1;
+  }
+}
+@media (max-width: 730px) {
+  .peopleTabs {
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .peopleTabs button {
+    font-size: 0.81rem;
+    gap: 5px;
+  }
+  .peopleTabs button > svg {
+    display: none;
+  }
+  .empRow.empCols {
+    display: none;
+  }
+  .empRow {
+    grid-template-columns: 1fr 36px;
+    gap: 9px;
+  }
+  .empRow > .iconbtn {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .empRow .empTeam,
+  .empManager {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .empManager:before {
+    content: "Reports to";
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  .empRow .empTeam small {
+    margin-top: 0;
+  }
+  .empFilters select,
+  .empFilters label.miniSearch {
+    max-width: none;
+    flex: 1 1 130px;
+  }
+  .empFilters label.miniSearch {
+    min-width: 100%;
+  }
+  .employeeTeams,
+  .departmentGrid.accessGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .employeeTeams button strong {
+    font-size: 0.8rem;
+  }
+  .employeeTeams button b {
+    font-size: 1.12rem;
+  }
+  .reportPerson {
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  .reportPerson > span,
+  .reportPerson > small {
+    grid-column: 2;
+  }
+  .empTree ul ul {
+    margin-left: 14px;
+  }
+  .empFacts,
+  .empReports > div {
+    grid-template-columns: 1fr;
+  }
+  .treeTitle,
+  .profileTitle {
+    flex-wrap: wrap;
+  }
+}
